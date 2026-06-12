@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Во что нам поиграть?</title>
+  <style>
+    :root {
+      --bg: #fff7fb;
+      --bg2: #ffe9f3;
+      --card: rgba(255, 255, 255, 0.92);
+      --card2: rgba(255, 241, 247, 0.96);
+      --text: #5c3650;
+      --muted: #9d6f8c;
+      --line: #efbfd6;
+      --btn: #fff9fc;
+      --active: #ff7fb4;
+      --activeText: #ffffff;
+      --check: #ffe2f0;
+      --checkText: #a44c79;
+      --shadow: 0 10px 24px rgba(234, 134, 178, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.35;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(255, 215, 233, .75) 0 7%, transparent 7.5%),
+        radial-gradient(circle at 85% 18%, rgba(255, 226, 239, .65) 0 6%, transparent 6.5%),
+        radial-gradient(circle at 18% 82%, rgba(255, 220, 236, .55) 0 5%, transparent 5.5%),
+        radial-gradient(circle at 82% 80%, rgba(255, 213, 233, .55) 0 7%, transparent 7.5%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+      background-attachment: fixed;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .16;
+      background-repeat: no-repeat;
+      background-size: contain;
+    }
+
+    body::before {
+      width: 290px;
+      height: 290px;
+      top: 55px;
+      left: -35px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cpath d='M55 95c0-32 29-58 65-58s65 26 65 58c0 39-26 74-65 74S55 134 55 95z' fill='none' stroke='%23e06b9f' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M69 66 92 36l13 30' fill='none' stroke='%23e06b9f' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M171 66 148 36l-13 30' fill='none' stroke='%23e06b9f' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='96' cy='98' r='7' fill='%23e06b9f'/%3E%3Ccircle cx='144' cy='98' r='7' fill='%23e06b9f'/%3E%3Cpath d='M120 110c-5 0-9 4-9 9 0 7 9 12 9 12s9-5 9-12c0-5-4-9-9-9Z' fill='%23e06b9f'/%3E%3Cpath d='M120 131v11' stroke='%23e06b9f' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M87 116l-26-5M87 126l-27 3M153 116l26-5M153 126l27 3' stroke='%23e06b9f' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M187 40c0-7 5-12 12-12 11 0 19 12 19 12s-8 12-19 12c-7 0-12-5-12-12Z' fill='%23ff90be'/%3E%3C/svg%3E");
+    }
+
+    body::after {
+      width: 320px;
+      height: 320px;
+      right: -40px;
+      bottom: 45px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cpath d='M55 110c0-39 29-71 65-71s65 32 65 71c0 42-27 70-65 70s-65-28-65-70z' fill='none' stroke='%23d97ca7' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M89 73V20c0-10 7-17 16-17s16 7 16 17v42' fill='none' stroke='%23d97ca7' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M135 73V10c0-10 7-17 16-17s16 7 16 17v63' fill='none' stroke='%23d97ca7' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='101' cy='111' r='7' fill='%23d97ca7'/%3E%3Ccircle cx='143' cy='111' r='7' fill='%23d97ca7'/%3E%3Cpath d='M122 126c-5 0-9 4-9 9 0 7 9 12 9 12s9-5 9-12c0-5-4-9-9-9Z' fill='%23d97ca7'/%3E%3Cpath d='M104 154c9 8 27 8 36 0' fill='none' stroke='%23d97ca7' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M39 175c0-8 6-14 14-14 12 0 22 14 22 14s-10 14-22 14c-8 0-14-6-14-14Z' fill='%23ff9fc6'/%3E%3C/svg%3E");
+    }
+
+    .wrap {
+      width: min(1060px, 100%);
+      margin: 0 auto;
+      padding: 18px 14px 44px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      padding: 12px 2px 12px;
+      margin-bottom: 8px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,242,248,.96));
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 18px 18px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.1;
+      color: #ca5d94;
+    }
+
+    .section {
+      margin: 18px 0;
+    }
+
+    .section h2 {
+      font-size: 18px;
+      margin: 0 0 10px;
+      padding: 0 10px;
+      display: inline-block;
+      border-radius: 999px;
+      background: rgba(255, 240, 247, 0.95);
+      border: 1px solid var(--line);
+      color: #ca5d94;
+      box-shadow: 0 4px 12px rgba(238, 138, 181, 0.08);
+    }
+
+    .item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(4px);
+    }
+
+    .title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: #6d3e5f;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .gridHead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 150px;
+      gap: 8px;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 150px;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .choice {
+      border: 1px solid #f2c6dc;
+      background: var(--btn);
+      color: var(--text);
+      border-radius: 14px;
+      min-height: 43px;
+      padding: 9px 7px;
+      font-size: 13px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 3px 8px rgba(238, 138, 181, 0.06);
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    }
+
+    .choice:hover,
+    .experience:hover,
+    .action:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 16px rgba(238, 138, 181, 0.12);
+    }
+
+    .choice.active {
+      background: linear-gradient(180deg, #ff8ebd 0%, #f777ad 100%);
+      color: var(--activeText);
+      border-color: #f777ad;
+      font-weight: 850;
+    }
+
+    .experience {
+      border: 1px solid #f0d0df;
+      background: rgba(255, 250, 252, 0.96);
+      color: var(--muted);
+      border-radius: 14px;
+      min-height: 43px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      font-size: 13px;
+      box-shadow: 0 3px 8px rgba(238, 138, 181, 0.05);
+    }
+
+    .experience input {
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border: 1px solid #efc6da;
+      border-radius: 6px;
+      background: #fff;
+      margin: 0;
+      flex: 0 0 auto;
+    }
+
+    .experience.active {
+      background: linear-gradient(180deg, #ffe4f0 0%, #ffd3e7 100%);
+      color: var(--checkText);
+      border-color: #f2b8d4;
+      font-weight: 850;
+    }
+
+    .experience.active input {
+      background: var(--checkText);
+      border-color: var(--checkText);
+      box-shadow: inset 0 0 0 4px var(--check);
+    }
+
+    .sticky {
+      position: sticky;
+      bottom: 0;
+      background: linear-gradient(transparent, rgba(255,246,251,.92) 18%, rgba(255,246,251,.98) 40%);
+      padding-top: 24px;
+      margin-top: 18px;
+    }
+
+    .actions {
+      background: var(--card2);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr .8fr;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(4px);
+    }
+
+    .action {
+      border: 0;
+      background: linear-gradient(180deg, #ff8ebd 0%, #f777ad 100%);
+      color: #fff;
+      border-radius: 14px;
+      min-height: 46px;
+      padding: 12px 10px;
+      font-size: 15px;
+      font-weight: 850;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(238, 138, 181, 0.18);
+    }
+
+    .secondary {
+      background: linear-gradient(180deg, #ffe3f0 0%, #ffd3e7 100%);
+      color: #a05079;
+    }
+
+    .status {
+      min-height: 24px;
+      padding: 10px 4px 0;
+      color: #a66f8d;
+      font-size: 13px;
+    }
+
+
+    .result {
+      display: none;
+      margin: 22px 0 18px;
+      scroll-margin-top: 12px;
+    }
+
+    .result.open {
+      display: block;
+    }
+
+    .resultMeta {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 12px;
+    }
+
+    .subTitle {
+      margin: 10px 0 8px;
+      font-weight: 850;
+      color: #8e5473;
+    }
+
+    .resultGrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .resultCard, .resultEmpty {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(4px);
+    }
+
+    .resultTitle {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: #6d3e5f;
+    }
+
+    .resultDesc {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .resultSection {
+      color: #a57b93;
+      font-size: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 6px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #ffdff0;
+      color: #a24f79;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 900px) {
+      h1 { font-size: 25px; }
+      .gridHead, .row {
+        grid-template-columns: 1fr;
+      }
+      .gridHead .experienceHead { display: none; }
+      .choices { grid-template-columns: 1fr 1fr; }
+      .choices .choice:last-child { grid-column: 1 / -1; }
+      .experience {
+        justify-content: flex-start;
+        min-height: 41px;
+      }
+      .actions { grid-template-columns: 1fr; }
+      .resultGrid { grid-template-columns: 1fr; }
+      body::before, body::after { opacity: .12; }
+    }
+
+    @media (max-width: 430px) {
+      .choices { grid-template-columns: 1fr; }
+      .choices .choice:last-child { grid-column: auto; }
+      .choice { text-align: left; padding-left: 12px; }
+      body::before {
+        width: 200px; height: 200px; left: -28px; top: 80px;
+      }
+      body::after {
+        width: 220px; height: 220px; right: -26px; bottom: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="hero">
+        <h1>Во что нам поиграть?</h1>
+      </div>
+    </header>
+
+    <main id="survey"></main>
+
+    <section id="result" class="result"></section>
+
+    <div class="sticky">
+      <div class="actions">
+        <button class="action" id="showResultBtn">Показать результат</button>
+        <button class="action secondary" id="shareBtn">Поделиться</button>
+        <button class="action secondary" id="clearBtn">Сбросить</button>
+      </div>
+      <div class="status" id="status"></div>
+    </div>
+  </div>
+
+<script>
+const sections = [
+  {
+    mode: "normal",
+    title: "Бой и соревнование",
+    items: [
+      ["Стреляться против людей", "как Valorant / CS: команды, раунды, живые игроки"],
+      ["Стреляться против ботов", "миссии и враги от игры, без PvP"],
+      ["Играть командой против людей", "не обязательно шутер: наша команда против другой"],
+      ["Драться в ближнем бою", "мечи, удары, уклонения, ближняя драка"],
+      ["Сражаться друг против друга", "дуэли, 1 на 1, маленькие соревнования"],
+      ["Battle royale", "как PUBG / Fortnite / Apex: высадились, выжили, победили"]
+    ]
+  },
+  {
+    mode: "normal",
+    title: "Миссии и вылазки",
+    items: [
+      ["Проходить миссии", "зашли на карту, сделали задачу, победили"],
+      ["Ограбления / операции", "как Payday: план, цель, враги, награда"],
+      ["Вылазки за лутом", "зайти в опасное место, найти ценное, вынести"],
+      ["Зачищать локации", "идти по зоне и разбираться с врагами"],
+      ["Отбиваться от толп врагов", "держаться вместе, переживать волны атак"],
+      ["Играть скрытно", "обходить, прятаться, не всегда врываться"]
+    ]
+  },
+  {
+    mode: "normal",
+    title: "Выживание и общий мир",
+    items: [
+      ["Выживать", "опасный мир, ресурсы, риск умереть"],
+      ["Фармить ресурсы", "добывать нужное для прогресса"],
+      ["Крафтить", "делать вещи из ресурсов"],
+      ["Строить дом / базу", "создавать своё место"],
+      ["Развивать базу", "улучшать, расширять, делать полезнее"],
+      ["Защищать базу", "укреплять и оборонять"],
+      ["Исследовать мир", "искать новые места, пещеры, города, секреты"],
+      ["Играть без жёсткого сюжета", "самим решать: строить, фармить, исследовать или драться"]
+    ]
+  },
+  {
+    mode: "normal",
+    title: "Прогресс и сложные цели",
+    items: [
+      ["Прокачиваться", "становиться сильнее со временем"],
+      ["Улучшать оружие / снаряжение", "получать вещи лучше старых"],
+      ["Открывать новые зоны", "прогресс даёт доступ дальше"],
+      ["Готовиться к сложному заходу", "сначала усилиться, потом идти в опасное место"],
+      ["Драться с боссами", "сложные враги, попытки, победа как событие"],
+      ["Играть в долгий прогресс", "игра не на вечер, а на недели"]
+    ]
+  },
+  {
+    mode: "normal",
+    title: "Сюжет и задачи",
+    items: [
+      ["Проходить сюжет вдвоём", "история, события, начало и конец"],
+      ["Выполнять квесты", "понятные задания от игры"],
+      ["Головоломки вдвоём", "думать и проходить уровни вместе"],
+      ["Всегда понятная цель", "чтобы игра не оставляла с вопросом “что делать?”"],
+      ["Свобода действий", "чтобы можно было самим выбирать занятие"],
+      ["Спокойное развитие", "без пота, но с ощущением прогресса"]
+    ]
+  },
+  {
+    mode: "normal",
+    title: "Понятные типы игр",
+    items: [
+      ["Игры как Minecraft", "мир, стройка, ресурсы, крафт, свобода"],
+      ["Игры как Terraria", "фарм, крафт, боссы, новые зоны"],
+      ["Игры как Valheim", "база, выживание, исследование, боссы"],
+      ["Игры как Payday", "миссии, ограбления, стрельба, награда"],
+      ["Игры как Dota / LoL", "командные матчи, герои, карта, победа"],
+      ["Игры как Valorant / CS", "командная стрельба против людей"],
+      ["Игры как Diablo", "много врагов, шмот, прокачка, подземелья"],
+      ["Игры как Dark Souls, но вдвоём", "сложные враги, боссы, попытки"],
+      ["Игры как Stardew Valley", "спокойное развитие, дом/ферма/ресурсы"],
+      ["Игры как Portal 2", "кооп-головоломки"],
+      ["Игры как Overcooked", "хаос, ошибки, смешные ситуации с целью"],
+      ["Игры как Roblox", "много разных режимов и активностей"]
+    ]
+  },
+  {
+    mode: "avoid",
+    title: "Что лучше не предлагать",
+    items: [
+      ["Много текста", "если надо постоянно читать"],
+      ["Сложный вход", "если перед игрой надо долго разбираться"],
+      ["Много гринда", "если надо долго повторять одно и то же"],
+      ["Много строительства", "если стройка занимает большую часть игры"],
+      ["Много PvP", "если почти всё завязано на игре против людей"],
+      ["Слишком медленно", "если долго ничего не происходит"],
+      ["Слишком стрессово", "если игра постоянно давит"],
+      ["Донат сильно влияет", "если без денег плохо"],
+      ["Надо играть каждый день", "если игра требует обязательных заходов"],
+      ["Вдвоём скучно", "если без большой компании игра не работает"],
+      ["Рандомы портят игру", "если чужие люди слишком мешают"],
+      ["Непонятно, что делать", "если игра не даёт целей"]
+    ]
+  }
+];
+
+const CHOICES = {
+  normal: ["Хочу", "Хочу попробовать", "Норм", "Не очень хочу", "Не хочу"],
+  avoid: ["Сильно бесит", "Бесит", "Терпимо", "Не страшно", "Не мешает"]
+};
+
+const answers = {};
+const neverTried = {};
+const survey = document.getElementById("survey");
+
+function itemId(si, ii) {
+  return `${si}_${ii}`;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, s => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  }[s]));
+}
+
+function render() {
+  sections.forEach((section, si) => {
+    const sec = document.createElement("section");
+    sec.className = "section";
+
+    const h = document.createElement("h2");
+    h.textContent = section.title;
+    sec.appendChild(h);
+
+    section.items.forEach((item, ii) => {
+      const id = itemId(si, ii);
+
+      const card = document.createElement("div");
+      card.className = "item";
+
+      const title = document.createElement("div");
+      title.className = "title";
+      title.textContent = item[0];
+
+      const desc = document.createElement("div");
+      desc.className = "desc";
+      desc.textContent = item[1];
+
+      const head = document.createElement("div");
+      head.className = "gridHead";
+      const rateHead = document.createElement("div");
+      rateHead.textContent = section.mode === "avoid" ? "Насколько это мешает" : "Интерес";
+      const expHead = document.createElement("div");
+      expHead.className = "experienceHead";
+      expHead.textContent = "Опыт";
+      head.appendChild(rateHead);
+      head.appendChild(expHead);
+
+      const row = document.createElement("div");
+      row.className = "row";
+
+      const choices = document.createElement("div");
+      choices.className = "choices";
+
+      CHOICES[section.mode].forEach(label => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice";
+        btn.textContent = label;
+        btn.addEventListener("click", () => {
+          answers[id] = label;
+          [...choices.children].forEach(x => x.classList.remove("active"));
+          btn.classList.add("active");
+          save();
+        });
+        choices.appendChild(btn);
+      });
+
+      const exp = document.createElement("label");
+      exp.className = "experience";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      const span = document.createElement("span");
+      span.textContent = "Не пробовала";
+      exp.appendChild(checkbox);
+      exp.appendChild(span);
+
+      exp.addEventListener("click", (e) => {
+        e.preventDefault();
+        neverTried[id] = !neverTried[id];
+        checkbox.checked = !!neverTried[id];
+        exp.classList.toggle("active", !!neverTried[id]);
+        save();
+      });
+
+      row.appendChild(choices);
+      row.appendChild(exp);
+
+      card.appendChild(title);
+      card.appendChild(desc);
+      card.appendChild(head);
+      card.appendChild(row);
+      sec.appendChild(card);
+    });
+
+    survey.appendChild(sec);
+  });
+}
+
+function save() {
+  localStorage.setItem("gameSurveyV7_answers", JSON.stringify(answers));
+  localStorage.setItem("gameSurveyV7_neverTried", JSON.stringify(neverTried));
+}
+
+function load() {
+  try {
+    const savedAnswers = JSON.parse(localStorage.getItem("gameSurveyV7_answers") || "{}");
+    const savedNever = JSON.parse(localStorage.getItem("gameSurveyV7_neverTried") || "{}");
+
+    Object.assign(answers, savedAnswers);
+    Object.assign(neverTried, savedNever);
+
+    Object.entries(answers).forEach(([id, val]) => {
+      const [si, ii] = id.split("_").map(Number);
+      const sec = document.querySelectorAll(".section")[si];
+      if (!sec) return;
+      const item = sec.querySelectorAll(".item")[ii];
+      if (!item) return;
+      item.querySelectorAll(".choice").forEach(btn => {
+        if (btn.textContent === val) btn.classList.add("active");
+      });
+    });
+
+    Object.entries(neverTried).forEach(([id, val]) => {
+      if (!val) return;
+      const [si, ii] = id.split("_").map(Number);
+      const sec = document.querySelectorAll(".section")[si];
+      if (!sec) return;
+      const item = sec.querySelectorAll(".item")[ii];
+      if (!item) return;
+      const exp = item.querySelector(".experience");
+      const checkbox = item.querySelector(".experience input");
+      if (exp) exp.classList.add("active");
+      if (checkbox) checkbox.checked = true;
+    });
+  } catch(e) {}
+}
+
+function collectData() {
+  const rows = [];
+  sections.forEach((section, si) => {
+    section.items.forEach((item, ii) => {
+      const id = itemId(si, ii);
+      rows.push({
+        id,
+        mode: section.mode,
+        section: section.title,
+        item: item[0],
+        description: item[1],
+        answer: answers[id] || "",
+        neverTried: !!neverTried[id]
+      });
+    });
+  });
+  return rows;
+}
+
+function groupRows(mode) {
+  const labels = CHOICES[mode];
+  const result = {};
+  labels.forEach(l => result[l] = []);
+  collectData().filter(x => x.mode === mode && x.answer).forEach(x => result[x.answer].push(x));
+  return result;
+}
+
+function makeTxt() {
+  const interestGroups = groupRows("normal");
+  const avoidGroups = groupRows("avoid");
+  const neverList = collectData().filter(a => a.neverTried);
+
+  let lines = [];
+  lines.push("Во что мне было бы интересно играть");
+  lines.push("");
+
+  lines.push("ОСНОВНОЕ:");
+  Object.keys(interestGroups).forEach(key => {
+    lines.push(key.toUpperCase() + ":");
+    if (interestGroups[key].length === 0) {
+      lines.push("- ничего");
+    } else {
+      interestGroups[key].forEach(a => {
+        let line = a.item;
+        if (a.neverTried) line += " [не пробовала]";
+        lines.push("- " + line);
+      });
+    }
+    lines.push("");
+  });
+
+  lines.push("ЧТО ЛУЧШЕ НЕ ПРЕДЛАГАТЬ:");
+  Object.keys(avoidGroups).forEach(key => {
+    lines.push(key.toUpperCase() + ":");
+    if (avoidGroups[key].length === 0) {
+      lines.push("- ничего");
+    } else {
+      avoidGroups[key].forEach(a => lines.push("- " + a.item));
+    }
+    lines.push("");
+  });
+
+  lines.push("НЕ ПРОБОВАЛА:");
+  if (neverList.length === 0) {
+    lines.push("- ничего");
+  } else {
+    neverList.forEach(a => lines.push("- " + a.item));
+  }
+  lines.push("");
+
+  const total = collectData().length;
+  const done = collectData().filter(a => a.answer).length;
+  lines.push(`Заполнено: ${done}/${total}`);
+  lines.push(`Отмечено “не пробовала”: ${neverList.length}`);
+
+  return lines.join("\n");
+}
+
+function resultCard(a) {
+  return `<div class="resultCard">
+    <div class="resultTitle">${escapeHtml(a.item)}${a.neverTried ? ` <span class="tag">не пробовала</span>` : ""}</div>
+    <div class="resultDesc">${escapeHtml(a.description)}</div>
+    <div class="resultSection">${escapeHtml(a.section)}</div>
+  </div>`;
+}
+
+function makeGroupOnPage(title, groups) {
+  let html = `<h2>${escapeHtml(title)}</h2>`;
+  Object.keys(groups).forEach(key => {
+    html += `<div class="subTitle">${escapeHtml(key)}</div><div class="resultGrid">`;
+    html += groups[key].length ? groups[key].map(resultCard).join("") : `<div class="resultEmpty">ничего</div>`;
+    html += `</div>`;
+  });
+  return html;
+}
+
+function renderResult() {
+  const rows = collectData();
+  const done = rows.filter(a => a.answer).length;
+  const total = rows.length;
+  const neverList = rows.filter(a => a.neverTried);
+  const interestGroups = groupRows("normal");
+  const avoidGroups = groupRows("avoid");
+
+  const result = document.getElementById("result");
+  result.innerHTML = `
+    <h2>Результат</h2>
+    <div class="resultMeta">Заполнено: ${done}/${total}. Не пробовала: ${neverList.length}.</div>
+    ${makeGroupOnPage("Основное", interestGroups)}
+    ${makeGroupOnPage("Что лучше не предлагать", avoidGroups)}
+    <h2>Не пробовала</h2>
+    <div class="resultGrid">
+      ${neverList.length ? neverList.map(resultCard).join("") : `<div class="resultEmpty">ничего</div>`}
+    </div>
+  `;
+  result.classList.add("open");
+  result.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function shareResult() {
+  const text = makeTxt();
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "Во что мне было бы интересно играть",
+        text
+      });
+      status("Готово.");
+      return;
+    } catch (e) {
+      status("Поделиться не получилось. Можно показать результат и отправить скрины.");
+      return;
+    }
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    status("Скопировано текстом.");
+  } catch (e) {
+    renderResult();
+    status("Покажи результат на экране и отправь скрины.");
+  }
+}
+
+
+function makeVisualHtml() {
+  const interestGroups = groupRows("normal");
+  const avoidGroups = groupRows("avoid");
+  const rows = collectData();
+  const neverList = rows.filter(a => a.neverTried);
+  const done = rows.filter(a => a.answer).length;
+  const total = rows.length;
+
+  function card(a) {
+    return `<div class="resultItem">
+      <div class="resultTitle">${escapeHtml(a.item)}${a.neverTried ? ` <span class="tag">не пробовала</span>` : ""}</div>
+      <div class="resultDesc">${escapeHtml(a.description)}</div>
+      <div class="resultSection">${escapeHtml(a.section)}</div>
+    </div>`;
+  }
+
+  function makeGroupHtml(title, groups) {
+    let html = `<section class="resultBlock"><h2>${escapeHtml(title)}</h2>`;
+    Object.keys(groups).forEach(key => {
+      html += `<div class="subTitle">${escapeHtml(key)}</div><div class="resultGrid">`;
+      html += groups[key].length ? groups[key].map(card).join("") : `<div class="empty">ничего</div>`;
+      html += `</div>`;
+    });
+    html += `</section>`;
+    return html;
+  }
+
+  return `<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Результат опроса</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #5c3650;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.35;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(255, 215, 233, .75) 0 7%, transparent 7.5%),
+        radial-gradient(circle at 85% 18%, rgba(255, 226, 239, .65) 0 6%, transparent 6.5%),
+        radial-gradient(circle at 18% 82%, rgba(255, 220, 236, .55) 0 5%, transparent 5.5%),
+        radial-gradient(circle at 82% 80%, rgba(255, 213, 233, .55) 0 7%, transparent 7.5%),
+        linear-gradient(180deg, #fff7fb 0%, #ffe9f3 100%);
+      position: relative;
+    }
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      pointer-events: none;
+      opacity: .14;
+      background-repeat: no-repeat;
+      background-size: contain;
+      z-index: 0;
+    }
+    body::before {
+      width: 260px; height: 260px; top: 60px; left: -28px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cpath d='M55 95c0-32 29-58 65-58s65 26 65 58c0 39-26 74-65 74S55 134 55 95z' fill='none' stroke='%23e06b9f' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M69 66 92 36l13 30' fill='none' stroke='%23e06b9f' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M171 66 148 36l-13 30' fill='none' stroke='%23e06b9f' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='96' cy='98' r='7' fill='%23e06b9f'/%3E%3Ccircle cx='144' cy='98' r='7' fill='%23e06b9f'/%3E%3Cpath d='M120 110c-5 0-9 4-9 9 0 7 9 12 9 12s9-5 9-12c0-5-4-9-9-9Z' fill='%23e06b9f'/%3E%3Cpath d='M120 131v11' stroke='%23e06b9f' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M87 116l-26-5M87 126l-27 3M153 116l26-5M153 126l27 3' stroke='%23e06b9f' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+    body::after {
+      width: 290px; height: 290px; right: -30px; bottom: 50px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cpath d='M55 110c0-39 29-71 65-71s65 32 65 71c0 42-27 70-65 70s-65-28-65-70z' fill='none' stroke='%23d97ca7' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M89 73V20c0-10 7-17 16-17s16 7 16 17v42' fill='none' stroke='%23d97ca7' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M135 73V10c0-10 7-17 16-17s16 7 16 17v63' fill='none' stroke='%23d97ca7' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='101' cy='111' r='7' fill='%23d97ca7'/%3E%3Ccircle cx='143' cy='111' r='7' fill='%23d97ca7'/%3E%3Cpath d='M122 126c-5 0-9 4-9 9 0 7 9 12 9 12s9-5 9-12c0-5-4-9-9-9Z' fill='%23d97ca7'/%3E%3Cpath d='M104 154c9 8 27 8 36 0' fill='none' stroke='%23d97ca7' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+    .wrap {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 22px 14px 40px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,242,248,.96));
+      border: 1px solid #efbfd6;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(234, 134, 178, 0.12);
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      color: #ca5d94;
+    }
+    .meta {
+      color: #9d6f8c;
+      font-size: 14px;
+    }
+    .resultBlock {
+      margin: 18px 0 24px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      display: inline-block;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(255, 240, 247, 0.95);
+      border: 1px solid #efbfd6;
+      color: #ca5d94;
+    }
+    .subTitle {
+      margin: 8px 0 8px;
+      font-weight: 800;
+      color: #8e5473;
+    }
+    .resultGrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    .resultItem, .empty {
+      border: 1px solid #efbfd6;
+      background: rgba(255,255,255,.92);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 10px 24px rgba(234, 134, 178, 0.12);
+    }
+    .resultTitle {
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 5px;
+      color: #6d3e5f;
+    }
+    .resultDesc {
+      color: #9d6f8c;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .resultSection {
+      color: #a57b93;
+      font-size: 12px;
+    }
+    .tag {
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 6px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #ffdff0;
+      color: #a24f79;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .empty { color: #9d6f8c; }
+    @media (max-width: 700px) {
+      .resultGrid { grid-template-columns: 1fr; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Результат опроса</h1>
+      <div class="meta">Заполнено: ${done}/${total}. Не пробовала: ${neverList.length}.</div>
+    </div>
+
+    ${makeGroupHtml("Основное", interestGroups)}
+    ${makeGroupHtml("Что лучше не предлагать", avoidGroups)}
+
+    <section class="resultBlock">
+      <h2>Не пробовала</h2>
+      <div class="resultGrid">
+        ${neverList.length ? neverList.map(card).join("") : `<div class="empty">ничего</div>`}
+      </div>
+    </section>
+  </div>
+</body>
+</html>`;
+}
+
+function download(filename, content, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 500);
+}
+
+function status(text) {
+  document.getElementById("status").textContent = text;
+}
+
+document.getElementById("showResultBtn").addEventListener("click", () => {
+  renderResult();
+  status("Результат показан ниже. Можно сделать скриншоты или нажать “Поделиться”.");
+});
+
+document.getElementById("shareBtn").addEventListener("click", shareResult);
+
+document.getElementById("clearBtn").addEventListener("click", () => {
+  if (!confirm("Сбросить ответы?")) return;
+  Object.keys(answers).forEach(k => delete answers[k]);
+  Object.keys(neverTried).forEach(k => delete neverTried[k]);
+  localStorage.removeItem("gameSurveyV7_answers");
+  localStorage.removeItem("gameSurveyV7_neverTried");
+  document.querySelectorAll(".choice, .experience").forEach(el => el.classList.remove("active"));
+  document.querySelectorAll(".experience input").forEach(input => input.checked = false);
+  document.getElementById("result").classList.remove("open");
+  document.getElementById("result").innerHTML = "";
+  status("Ответы сброшены.");
+});
+
+render();
+load();
+</script>
+</body>
+</html>
